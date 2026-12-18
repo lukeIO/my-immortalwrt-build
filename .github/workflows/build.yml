@@ -18,6 +18,8 @@ jobs:
       - name: Clone ImmortalWrt source
         run: |
           git clone --depth 1 https://github.com/padavanonly/immortalwrt-mt798x-6.6.git openwrt
+          cd openwrt
+          echo "UPSTREAM_SHA=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
 
       - name: Apply AX6000 defconfig
         run: |
@@ -65,13 +67,13 @@ jobs:
         uses: softprops/action-gh-release@v3
         if: success()
         with:
-          tag_name: build-${{ github.sha }}
-          name: ImmortalWrt AX6000 Build ${{ github.sha }}
+          tag_name: build-${{ env.UPSTREAM_SHA }}
+          name: ImmortalWrt AX6000 Build ${{ env.UPSTREAM_SHA }}
           body: |
             自动编译发布
             配置文件：defconfig/mt7986-ax6000_dae.config
             源码仓库：https://github.com/padavanonly/immortalwrt-mt798x-6.6
-            提交哈希：${{ github.sha }}
+            上游提交短哈希：${{ env.UPSTREAM_SHA }}
           files: |
            openwrt/bin/targets/mediatek/filogic/*
         env:
@@ -86,5 +88,3 @@ jobs:
           repo: ${{ github.repository }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-
