@@ -71,9 +71,10 @@ jobs:
           name: ImmortalWrt AX6000 Build ${{ env.UPSTREAM_SHA }}
           body: |
             自动编译发布
-            配置文件：defconfig/mt7986-ax6000_dae.config
             源码仓库：https://github.com/padavanonly/immortalwrt-mt798x-6.6
-            上游提交短哈希：${{ env.UPSTREAM_SHA }}
+            配置文件：defconfig/mt7986-ax6000_dae.config
+            
+            提交短哈希：${{ env.UPSTREAM_SHA }}
           files: |
            openwrt/bin/targets/mediatek/filogic/*
         env:
